@@ -1,0 +1,9 @@
+El sistema ACME integra un chatbot inteligente desarrollado con Spring Boot y Groq API.
+
+El chatbot utiliza la arquitectura Retrieval-Augmented Generation (RAG), permitiendo responder preguntas usando documentos internos de la empresa.
+
+El sistema procesa preguntas relacionadas con monitoreo de red, seguridad informática, infraestructura tecnológica y administración de servicios.
+
+La solución utiliza modelos de lenguaje LLM para generar respuestas contextualizadas a partir de fragmentos recuperados desde la base documental.
+
+El chatbot fue diseñado para mejorar la automatización de consultas técnicas y facilitar el acceso a la información empresarial.

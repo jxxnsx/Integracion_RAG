@@ -1,115 +1,572 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Demo RAG con Spring Boot y Groq</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body {
-      background: #f8f9fa;
-    }
+    <meta charset="UTF-8">
+    <title>ACME Network Monitoring Platform</title>
 
-    .answer-box {
-      white-space: pre-wrap;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 1rem;
-      border: 1px solid #dee2e6;
-    }
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    .chunk-box {
-      white-space: pre-wrap;
-      background: #f1f3f5;
-      border-radius: 10px;
-      padding: 0.75rem;
-      font-size: 0.92rem;
-      margin-bottom: 0.75rem;
-    }
-  </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            font-family:'Inter',sans-serif;
+        }
+
+        body{
+
+            background:
+                    radial-gradient(circle at top left, rgba(59,130,246,0.18), transparent 25%),
+                    radial-gradient(circle at bottom right, rgba(168,85,247,0.15), transparent 25%),
+                    linear-gradient(135deg, #0f172a 0%, #111827 45%, #1e293b 100%);
+
+            min-height:100vh;
+
+            color:#e2e8f0;
+
+            overflow-x:hidden;
+        }
+
+        /* NAVBAR */
+
+        .navbar{
+
+            background:rgba(15,23,42,0.75)!important;
+
+            backdrop-filter:blur(14px);
+
+            border-bottom:1px solid rgba(255,255,255,0.05);
+
+            box-shadow:0 4px 18px rgba(0,0,0,0.25);
+
+            padding:16px 0;
+        }
+
+        .navbar-brand{
+
+            font-size:1.2rem;
+
+            font-weight:600;
+
+            letter-spacing:0.4px;
+        }
+
+        /* HERO */
+
+        .hero-card{
+
+            background:rgba(255,255,255,0.08);
+
+            backdrop-filter:blur(16px);
+
+            border-radius:24px;
+
+            padding:2.5rem;
+
+            border:1px solid rgba(255,255,255,0.08);
+
+            box-shadow:
+                    0 10px 35px rgba(0,0,0,0.25),
+                    inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+
+        .hero-title{
+
+            font-size:2.2rem;
+
+            font-weight:700;
+
+            color:#f8fafc;
+
+            margin-bottom:1rem;
+        }
+
+        .hero-text{
+
+            color:#cbd5e1;
+
+            line-height:1.8;
+
+            font-size:1.04rem;
+        }
+
+        /* TAGS */
+
+        .badge-custom{
+
+            background:rgba(59,130,246,0.12);
+
+            color:#93c5fd;
+
+            padding:8px 15px;
+
+            border-radius:999px;
+
+            font-size:0.82rem;
+
+            font-weight:600;
+
+            border:1px solid rgba(147,197,253,0.18);
+        }
+
+        /* CARDS */
+
+        .card{
+
+            border:none;
+
+            border-radius:22px;
+
+            background:rgba(255,255,255,0.08);
+
+            backdrop-filter:blur(14px);
+
+            border:1px solid rgba(255,255,255,0.08);
+
+            box-shadow:
+                    0 8px 32px rgba(0,0,0,0.25),
+                    inset 0 1px 0 rgba(255,255,255,0.05);
+
+            transition:all 0.25s ease;
+
+            overflow:hidden;
+        }
+
+        .card:hover{
+
+            transform:translateY(-3px);
+
+            box-shadow:
+                    0 14px 40px rgba(0,0,0,0.35),
+                    inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+
+        .card-header{
+
+            background:rgba(255,255,255,0.03)!important;
+
+            border-bottom:1px solid rgba(255,255,255,0.06);
+
+            color:#f8fafc;
+
+            font-weight:600;
+
+            padding:1rem 1.3rem;
+
+            font-size:1rem;
+        }
+
+        /* TEXTAREA */
+
+        .form-control{
+
+            background:rgba(255,255,255,0.04);
+
+            border:1px solid rgba(255,255,255,0.08);
+
+            border-radius:18px;
+
+            padding:1rem;
+
+            resize:none;
+
+            color:#f8fafc;
+
+            transition:0.2s;
+        }
+
+        .form-control::placeholder{
+
+            color:#94a3b8;
+        }
+
+        .form-control:focus{
+
+            background:rgba(255,255,255,0.06);
+
+            border-color:#3b82f6;
+
+            color:#f8fafc;
+
+            box-shadow:0 0 0 4px rgba(59,130,246,0.15);
+        }
+
+        /* BUTTON */
+
+        .btn-primary{
+
+            background:linear-gradient(135deg,#2563eb,#3b82f6);
+
+            border:none;
+
+            border-radius:14px;
+
+            padding:13px 22px;
+
+            font-weight:600;
+
+            transition:0.2s;
+
+            box-shadow:0 6px 14px rgba(37,99,235,0.25);
+        }
+
+        .btn-primary:hover{
+
+            background:linear-gradient(135deg,#1d4ed8,#2563eb);
+
+            transform:translateY(-2px);
+        }
+
+        /* QUICK BUTTONS */
+
+        .btn-outline-secondary{
+
+            border-radius:12px;
+
+            border:1px solid rgba(255,255,255,0.08);
+
+            background:rgba(255,255,255,0.03);
+
+            color:#cbd5e1;
+
+            transition:0.2s;
+        }
+
+        .btn-outline-secondary:hover{
+
+            background:#2563eb;
+
+            color:white;
+
+            border-color:#2563eb;
+        }
+
+        /* ANSWER */
+
+        .answer-box{
+
+            white-space:pre-wrap;
+
+            background:rgba(255,255,255,0.03);
+
+            border:1px solid rgba(255,255,255,0.08);
+
+            border-radius:18px;
+
+            padding:1.4rem;
+
+            min-height:420px;
+
+            line-height:1.8;
+
+            color:#e2e8f0;
+        }
+
+        /* CHUNKS */
+
+        .chunk-box{
+
+            white-space:pre-wrap;
+
+            background:rgba(255,255,255,0.04);
+
+            border:1px solid rgba(255,255,255,0.08);
+
+            border-left:4px solid #3b82f6;
+
+            border-radius:16px;
+
+            padding:1rem;
+
+            margin-bottom:1rem;
+
+            line-height:1.7;
+
+            color:#cbd5e1;
+
+            transition:0.2s;
+        }
+
+        .chunk-box:hover{
+
+            background:rgba(255,255,255,0.06);
+
+            border-color:#60a5fa;
+        }
+
+        /* SOURCES */
+
+        #sourcesList li{
+
+            margin-bottom:12px;
+
+            color:#cbd5e1;
+        }
+
+        /* LOADING */
+
+        #loading{
+
+            background:rgba(59,130,246,0.15);
+
+            color:#93c5fd;
+
+            border:none;
+
+            border-radius:14px;
+        }
+
+        /* FOOTER */
+
+        .footer{
+
+            text-align:center;
+
+            color:#94a3b8;
+
+            margin-top:2.5rem;
+
+            padding-bottom:2rem;
+
+            font-size:0.9rem;
+        }
+
+        .system-info{
+
+            color:#94a3b8;
+
+            font-size:0.9rem;
+
+            margin-bottom:1rem;
+        }
+
+        /* ANIMATION */
+
+        .fade-in{
+
+            animation:fadeIn 0.45s ease;
+        }
+
+        @keyframes fadeIn{
+
+            from{
+
+                opacity:0;
+
+                transform:translateY(8px);
+            }
+
+            to{
+
+                opacity:1;
+
+                transform:translateY(0);
+            }
+        }
+
+    </style>
 </head>
+
 <body>
 
-<nav class="navbar navbar-dark bg-primary">
-  <div class="container">
-    <span class="navbar-brand">EduRAG Spring Groq</span>
-  </div>
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+        <span class="navbar-brand">
+            ACME Network Monitoring Platform
+        </span>
+
+    </div>
+
 </nav>
 
 <div class="container mt-4">
 
-  <div class="p-4 bg-white rounded shadow-sm mb-4">
-    <h1 class="h3">Demostración funcional de RAG</h1>
-    <p class="mb-0">
-      La aplicación recupera fragmentos de documentos locales y usa Groq para responder con base en ese contexto.
-    </p>
-  </div>
+    <!-- HERO -->
 
-  <div class="card shadow-sm mb-4">
-    <div class="card-header">
-      Pregunta
-    </div>
-    <div class="card-body">
-      <form id="ragForm">
-        <div class="mb-3">
-                    <textarea id="questionInput" class="form-control" rows="3"
-                              placeholder="Ejemplo: ¿Qué es RAG y cuáles son sus componentes?"></textarea>
-        </div>
+    <div class="hero-card mb-4 fade-in">
 
         <div class="d-flex flex-wrap gap-2 mb-3">
-          <button type="button" class="btn btn-outline-secondary btn-sm suggestion">
-            ¿Qué es RAG?
-          </button>
-          <button type="button" class="btn btn-outline-secondary btn-sm suggestion">
-            ¿Cuáles son los componentes de un sistema RAG básico?
-          </button>
-          <button type="button" class="btn btn-outline-secondary btn-sm suggestion">
-            ¿Qué debe incluir un proyecto de aula?
-          </button>
-          <button type="button" class="btn btn-outline-secondary btn-sm suggestion">
-            ¿Cómo se organiza una aplicación Spring Boot?
-          </button>
+
+            <span class="badge-custom">Spring Boot</span>
+
+            <span class="badge-custom">Groq API</span>
+
+            <span class="badge-custom">RAG</span>
+
+            <span class="badge-custom">ACME</span>
+
         </div>
 
-        <button type="submit" class="btn btn-primary">Consultar</button>
-      </form>
-    </div>
-  </div>
+        <h1 class="hero-title">
+            Sistema de Monitoreo y Gestión de Infraestructura ACME
+        </h1>
 
-  <div id="loading" class="alert alert-info d-none">
-    Consultando documentos y generando respuesta...
-  </div>
+        <p class="hero-text">
+            Plataforma desarrollada para integrar monitoreo de red, recuperación documental y consultas
+            inteligentes relacionadas con infraestructura tecnológica, seguridad informática y administración de infraestructura ACME.
+        </p>
 
-  <div class="card shadow-sm mb-4">
-    <div class="card-header">
-      Respuesta generada
     </div>
-    <div class="card-body">
-      <div id="answerBox" class="answer-box">
-        Aún no se ha realizado ninguna pregunta.
-      </div>
-    </div>
-  </div>
 
-  <div class="card shadow-sm mb-4">
-    <div class="card-header">
-      Fuentes recuperadas
-    </div>
-    <div class="card-body">
-      <ul id="sourcesList" class="mb-0"></ul>
-    </div>
-  </div>
+    <!-- FILA PRINCIPAL -->
 
-  <div class="card shadow-sm mb-4">
-    <div class="card-header">
-      Fragmentos usados como contexto
+    <div class="row g-4 mb-4">
+
+        <!-- CONSULTA -->
+
+        <div class="col-lg-4">
+
+            <div class="card h-100 fade-in">
+
+                <div class="card-header">
+                    Consulta del sistema
+                </div>
+
+                <div class="card-body">
+
+                    <form id="ragForm">
+
+                        <div class="mb-4">
+
+                            <textarea
+                                    id="questionInput"
+                                    class="form-control"
+                                    rows="8"
+                                    placeholder="Ejemplo: ¿Qué vulnerabilidades tenía ACME y cómo fueron solucionadas?"
+                            ></textarea>
+
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+
+                            <button type="button" class="btn btn-outline-secondary btn-sm suggestion">
+                                ¿Cómo funciona el chatbot?
+                            </button>
+
+                            <button type="button" class="btn btn-outline-secondary btn-sm suggestion">
+                                ¿Qué vulnerabilidades tenía ACME?
+                            </button>
+
+                            <button type="button" class="btn btn-outline-secondary btn-sm suggestion">
+                                ¿Cómo funciona RAG?
+                            </button>
+
+                            <button type="button" class="btn btn-outline-secondary btn-sm suggestion">
+                                ¿Qué tecnologías usa el sistema?
+                            </button>
+
+                            <button type="button" class="btn btn-outline-secondary btn-sm suggestion">
+                                ¿Cómo funciona QoS?
+                            </button>
+
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Consultar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RESPUESTA -->
+
+        <div class="col-lg-8">
+
+            <div class="card h-100 fade-in">
+
+                <div class="card-header">
+                    Respuesta generada
+                </div>
+
+                <div class="card-body">
+
+                    <div class="system-info">
+                        Última consulta procesada por el sistema RAG
+                    </div>
+
+                    <div id="loading" class="alert d-none mb-3">
+                        Consultando documentos y generando respuesta...
+                    </div>
+
+                    <div id="answerBox" class="answer-box">
+                        Aún no se ha realizado ninguna consulta.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
-    <div class="card-body" id="chunksBox">
-      <p class="text-muted mb-0">Aquí aparecerán los fragmentos recuperados.</p>
+
+    <!-- SEGUNDA FILA -->
+
+    <div class="row g-4">
+
+        <!-- FUENTES -->
+
+        <div class="col-lg-3">
+
+            <div class="card fade-in">
+
+                <div class="card-header">
+                    Fuentes recuperadas
+                </div>
+
+                <div class="card-body">
+
+                    <ul id="sourcesList" class="mb-0 small"></ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FRAGMENTOS -->
+
+        <div class="col-lg-9">
+
+            <div class="card h-100 fade-in">
+
+                <div class="card-header">
+                    Fragmentos utilizados como contexto
+                </div>
+
+                <div class="card-body" id="chunksBox">
+
+                    <p class="text-muted mb-0">
+                        Aquí aparecerán los fragmentos recuperados por el sistema RAG.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
-  </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        ACME Platform · Spring Boot · Groq API · Retrieval-Augmented Generation
+    </div>
 
 </div>
 
 <script src="/js/rag.js"></script>
+
 </body>
 </html>

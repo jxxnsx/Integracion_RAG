@@ -31,7 +31,7 @@ public class DocumentLoaderService {
             for (Resource resource : resources) {
                 String fileName = resource.getFilename();
                 String content = readResource(resource);
-                List<String> parts = splitIntoChunks(content, 450);
+                List<String> parts = splitIntoChunks(content, 300);
 
                 for (String part : parts) {
                     chunks.add(new DocumentChunk(

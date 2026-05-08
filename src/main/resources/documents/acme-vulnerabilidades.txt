@@ -1,0 +1,11 @@
+Antes de la modernización tecnológica, ACME presentaba múltiples vulnerabilidades críticas dentro de su infraestructura.
+
+Entre los principales problemas identificados se encontraban:
+- redes inalámbricas inseguras
+- ausencia de monitoreo de tráfico
+- servidores sin políticas de seguridad
+- falta de segmentación
+- accesos no autorizados
+- riesgo de pérdida de información
+
+La implementación del nuevo sistema permitió mejorar la protección de la red y fortalecer la seguridad informática empresarial.

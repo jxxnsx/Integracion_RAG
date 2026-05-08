@@ -1,0 +1,15 @@
+RAG significa Retrieval-Augmented Generation.
+
+La arquitectura RAG combina recuperación de información y generación de texto mediante inteligencia artificial.
+
+El sistema ACME utiliza RAG para buscar fragmentos relevantes dentro de documentos técnicos antes de generar una respuesta.
+
+El pipeline implementado incluye:
+- carga de documentos
+- fragmentación de texto o chunking
+- recuperación semántica
+- generación mediante modelos LLM
+
+La recuperación de contexto permite reducir respuestas incorrectas y mejorar la precisión de la inteligencia artificial.
+
+El sistema utiliza similitud coseno para encontrar documentos relacionados con las preguntas realizadas por el usuario.

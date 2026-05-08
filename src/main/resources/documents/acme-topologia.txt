@@ -1,0 +1,13 @@
+La topología de red de ACME conecta las sedes de Cartagena y Bogotá mediante enlaces WAN y dispositivos de comunicación empresarial.
+
+La infraestructura incluye:
+- routers
+- switches
+- servidores
+- puntos de acceso
+- estaciones de trabajo
+- servicios inalámbricos
+
+El diseño fue realizado para garantizar escalabilidad, rendimiento y administración eficiente de la red.
+
+La arquitectura de red permite integración de servicios VoIP y monitoreo centralizado.

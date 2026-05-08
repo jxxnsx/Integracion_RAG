@@ -1,0 +1,12 @@
+La infraestructura de servidores utiliza Windows Server 2022 como plataforma principal de administración.
+
+Los servidores implementan:
+- Active Directory
+- autenticación centralizada
+- control de usuarios
+- políticas de grupo
+- administración remota
+
+La solución permite mejorar la gestión de usuarios y fortalecer la seguridad corporativa.
+
+Los servidores garantizan disponibilidad y administración eficiente de los servicios empresariales.

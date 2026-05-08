@@ -1,0 +1,11 @@
+La empresa ACME utiliza servicios VoIP para las comunicaciones internas entre sedes y departamentos.
+
+El monitoreo VoIP permite analizar:
+- latencia
+- jitter
+- pérdida de paquetes
+- calidad de llamadas
+
+La implementación busca garantizar estabilidad y calidad en las comunicaciones empresariales.
+
+El sistema de monitoreo permite detectar degradación en tiempo real y generar alertas automáticas.

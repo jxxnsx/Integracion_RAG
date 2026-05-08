@@ -1,0 +1,14 @@
+El sistema de monitoreo de ACME fue desarrollado utilizando Spring Boot y Java.
+
+La plataforma permite supervisar el tráfico de red en tiempo real y detectar eventos anómalos dentro de la infraestructura.
+
+El sistema incluye funcionalidades de:
+- monitoreo de tráfico
+- detección de amenazas
+- generación de alertas
+- análisis de dispositivos conectados
+- supervisión de servicios empresariales
+
+La solución facilita la administración centralizada de la red y mejora la capacidad de respuesta ante incidentes.
+
+El monitoreo permite identificar fallas de conectividad, congestión y posibles riesgos de seguridad informática.

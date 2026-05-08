@@ -1,0 +1,13 @@
+La empresa ACME cuenta con una infraestructura de red convergente distribuida entre las sedes de Cartagena y Bogotá.
+
+La red fue diseñada para garantizar disponibilidad, integridad y seguridad de los servicios corporativos.
+
+La segmentación de red utiliza subnetting:
+Cartagena: 192.168.0.0/23
+Bogotá: 192.168.2.0/24
+
+La topología incluye routers, switches administrables, puntos de acceso inalámbricos y enlaces WAN para comunicación entre sedes.
+
+El diseño de red permite mejorar el rendimiento y la administración de recursos empresariales.
+
+La infraestructura soporta aplicaciones de monitoreo, VoIP y servicios empresariales críticos.

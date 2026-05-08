@@ -1,0 +1,11 @@
+La infraestructura tecnológica implementa mecanismos de Quality of Service (QoS) para priorizar tráfico crítico dentro de la red empresarial.
+
+QoS permite optimizar servicios sensibles a la latencia como:
+- videollamadas
+- VoIP
+- aplicaciones empresariales
+- servicios de monitoreo
+
+El sistema mejora la estabilidad de las comunicaciones y garantiza un mejor rendimiento de aplicaciones críticas.
+
+La implementación de QoS permite reducir pérdida de paquetes y mejorar la experiencia de usuario.

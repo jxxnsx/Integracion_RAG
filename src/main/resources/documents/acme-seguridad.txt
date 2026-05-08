@@ -1,0 +1,14 @@
+Antes de la implementación del proyecto, la empresa ACME presentaba múltiples vulnerabilidades de seguridad informática.
+
+Las principales debilidades identificadas fueron:
+- uso de cifrado WEP
+- ausencia de segmentación de red
+- servidores inseguros
+- falta de monitoreo
+- accesos no autorizados
+
+El proyecto implementó políticas de seguridad, control de acceso, monitoreo de tráfico y configuraciones seguras en Windows Server 2022.
+
+Las mejoras permitieron fortalecer la protección de la infraestructura tecnológica y reducir riesgos operacionales.
+
+La solución también incluye autenticación centralizada y administración segura de usuarios.

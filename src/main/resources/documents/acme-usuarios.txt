@@ -1,0 +1,12 @@
+La empresa ACME cuenta con usuarios distribuidos en las áreas de:
+- producción
+- ventas
+- almacén
+- contabilidad
+- administración
+
+Cada usuario posee permisos específicos definidos mediante políticas de acceso y autenticación centralizada.
+
+El sistema permite gestionar roles y privilegios según las funciones de cada departamento.
+
+La administración de usuarios es realizada mediante Active Directory y políticas de grupo.
